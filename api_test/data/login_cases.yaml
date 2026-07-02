@@ -1,0 +1,21 @@
+- name: "正常登录-管理员"
+  request:
+    method: POST
+    url: /api/users/login
+    json:
+      phone: "13800000000"
+      password: "Admin1234"
+  asserts:
+    - { type: code, expected: 0 }
+    - { type: jsonpath, path: "$.data.token", op: "exists" }
+    - { type: jsonpath, path: "$.data.role", expected: "ADMIN" }
+
+- name: "密码错误"
+  request:
+    method: POST
+    url: /api/users/login
+    json:
+      phone: "13800000000"
+      password: "WrongPass1"
+  asserts:
+    - { type: code, expected: 11005 }

@@ -1,0 +1,18 @@
+backend:
+  test_login_path: "/api/internal/test/login-as"
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+  password: ""
+
+# 测试用真实登录凭据（用于验证登录接口本身，不走后门）
+test_login:
+  admin_phone: "13800000000"
+  admin_password: "Admin1234"
+
+accounts:
+  admin:       { userId: 1 }
+  user_normal: { userId: 3 }
+  user_second: { userId: 5 }

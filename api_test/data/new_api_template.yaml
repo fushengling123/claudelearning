@@ -1,0 +1,49 @@
+# ============================================================
+# API 测试用例模板 — 填写以下信息后告诉我，我自动生成测试文件
+# ============================================================
+
+# 1. 基本信息
+module: "订单流程"           # 模块名（中文，会用作文件名）
+file_name: "test_order"      # 文件名（英文，会自动加 .py）
+
+# 2. 接口列表
+apis:
+  - method: POST                    # GET/POST/PUT/DELETE
+    path: "/api/orders"             # 接口路径
+    summary: "创建订单"              # 接口说明
+    auth: required                  # required / public / admin
+    role: "user_normal"             # 测试用角色: admin / user_normal / user_second
+
+    # 请求体（GET 请求可留空）
+    body:
+      productIds: "[101]"           # 参数默认值（字符串会原样写入代码）
+      addressId: 1
+
+    # 前置步骤（如需要先加购再下单）
+    pre_steps:
+      - "user.post('/api/cart/items', json={'productId': 101, 'quantity': 1})"
+
+    # 测试用例
+    cases:
+      - name: "正向-创建订单成功"
+        priority: P1
+        asserts:
+          - { type: code, expected: 0 }
+
+      - name: "异常-未登录创建订单"
+        priority: P1
+        role: null                  # 覆盖默认角色，null=不登录
+        asserts:
+          - { type: code_not_zero } # code != 0
+
+  - method: GET
+    path: "/api/orders"
+    summary: "查询订单列表"
+    auth: required
+    role: "user_normal"
+    body: null
+    cases:
+      - name: "正向-查询订单列表"
+        priority: P1
+        asserts:
+          - { type: code, expected: 0 }

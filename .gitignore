@@ -1,4 +1,30 @@
-.idea/
-*.html
+# 别人的项目（不推送）
+ecommerce/
+ecommerce-web/
+
+# 废弃项目
+tcgen/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 测试报告 & 缓存
+reports/
+.pytest_cache/
+*.pyc
+__pycache__/
+
+# 敏感信息
 *.zip
 *.msi
+*.exe
+
+# IDE
+.idea/
+.vscode/
+
+# 临时文件
+output/
+feishu_page.html
+youdao_note.html

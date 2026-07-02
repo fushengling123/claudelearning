@@ -1,0 +1,9 @@
+backend:
+  base_url: "https://api.example.com"
+
+mysql:
+  host: "prod-db.example.com"
+  port: 3306
+  user: "readonly"
+  password: "<ENCRYPTED>"
+  database: "ecommerce"

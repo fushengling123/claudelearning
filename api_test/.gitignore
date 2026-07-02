@@ -1,0 +1,22 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 测试报告 & 缓存
+reports/
+.pytest_cache/
+*.egg-info/
+
+# 临时文件
+*.log
+*.tmp
