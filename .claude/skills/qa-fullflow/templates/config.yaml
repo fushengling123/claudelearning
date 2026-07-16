@@ -1,0 +1,56 @@
+# ═══════════════════════════════════════════════════════════════
+# QA 业务级配置（每个业务填写一次，长期复用）
+# ═══════════════════════════════════════════════════════════════
+
+business:
+  name: ""
+  department: ""
+
+# ── 自动化代码仓库 ─────────────────────────────────────────────
+autotest:
+  - name: ""
+    type: "backend"
+    url: "https://github.com/fushengling123/claudelearning/tree/master/api_test"
+    branch: "develop"
+    test_path: "api_test/testcases/<需求名>/"
+
+# ── 测试环境 ───────────────────────────────────────────────────
+environments:
+  - env: "test-1"
+    urls:
+      - name: "c_end"
+        url: "http://localhost:5173/"
+        description: "C端用户页面"
+      - name: "admin"
+        url: "http://localhost:5173/admin/dashboard"
+        description: "管理后台"
+    description: "测试环境"
+
+  - env: "test-2"
+    urls:
+      - name: "c_end"
+        url: "http://localhost:5173/"
+        description: "C端用户页面"
+      - name: "admin"
+        url: "http://localhost:5173/admin/dashboard"
+        description: "管理后台"
+    description: "测试环境"
+
+# ── 被测代码仓库注册表 ─────────────────────────────────────────
+# 共 2个服务，按需注册
+repos_registry:
+  - name: "ecommerce"
+    type: "backend"
+    url: "https://github.com/fushengling123/ecommerce.git"
+    base_branch: "master"
+
+  - name: "ecommerce-web"
+    type: "front"
+    url: "https://github.com/fushengling123/ecommerce-web.git"
+    base_branch: "master"
+
+databases:
+  - db: "ecommerce_demo"
+    description: "商品、订单、用户"
+
+default_env: "test-1"

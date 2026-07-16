@@ -1,0 +1,18 @@
+# ═══════════════════════════════════════════════════════════════
+# QA 需求级配置（每次需求填写一份）
+# ═══════════════════════════════════════════════════════════════
+
+req:
+  name: ""
+  prd: ""           # PRD 文档路径或 URL
+  trd: ""           # TRD 文档路径或 URL
+  repos:            # 涉及修改的代码仓库及分支
+    - name: ""
+      type: "backend"   # backend | front
+      branch: ""
+      has_changes: true
+  db_changes: ""          # 数据库变更脚本路径（无则留空）
+  has_grpc_changes: false
+  has_state_machine_changes: false
+  need_e2e: true
+  need_coverage: true
